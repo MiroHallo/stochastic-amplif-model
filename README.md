@@ -1,4 +1,4 @@
-# Stochastic model for site-specific amplification
+# Computational toolkit for stochastic model of site-specific amplification
 
 Tools suite for characterizing seismic ground motion amplification between ground surface and reference points (depth or rock outcrop) including stochastic perturbations of local 1D velocity models.
 
