@@ -22,14 +22,14 @@ By leveraging JAX for massive parallelization, the framework can evaluate thousa
 
 ### Key Features
 
-* **HPC Ready:** Fully vectorized backend using JAX (with XLA compilation) with seamless support for CPU, GPU, and TPU acceleration.
+* **HPC Ready:** Fully vectorized backend using JAX (XLA) with support for CPU, GPU, and TPU acceleration.
 * **Modular Architecture & Dual-Mode Execution:**
-  * **Standalone Mode:** Run directly using ASCII 1D velocity models and configuration settings, automatically generating mean/sigma statistical curves and publication-ready figures.
+  * **Standalone Mode:** Run directly using ASCII 1D velocity models and configuration settings, automatically generating mean and sigma statistical curves and publication-ready figures.
   * **Library Mode:** Cleanly decoupled modules and JIT-compiled core solvers ready to be imported into external Python workflows and inversion loops.
 * **Smart Parameter Autofill & Validation:** Validates physical bounds, truncates profiles at the reference depth, and automatically estimates missing parameters (e.g., mass density via Nagashima & Kawase, 2021).
 * **Flexible Perturbation Physics:**
   * Three transfer function definitions: **Surface-to-Outcrop**, **Surface-to-Borehole**, and **Surface-to-Incidence**.
-  * Independent or empirical density perturbation modes.
+  * Stochastic (velocity independent) or empirical density perturbation modes.
   * Direct perturbation of either shear modulus or shear-wave velocity, alongside layer thickness, material damping, and wave incidence angle.
 * **Dual-Language Implementation:** Python functions are supplemented with respective MATLAB functions, using identical logic for seamless testing and prototyping.
 * **User-Friendly:** Simple ASCII input/output, PEP8-compliant, structured for both researchers and Python beginners, and compatible with **Python 3.9+**.
@@ -49,7 +49,7 @@ A methodology to incorporate these heterogeneities was proposed by **Hallo et al
 
 Next, **Hallo et al. (2023)** applied the Surface-to-Borehole Stochastic Model to six Swiss borehole sites. By simulating a scenario earthquake with a 9,975-year return period and predicting the associated broadband waveforms at depth, they demonstrated the applicability of this framework to site-specific seismic hazard assessment for deep geological repositories of nuclear waste.
 
-Finally, **Hallo et al. (2024)** extended the Stochastic Model to **Surface-to-Outcrop** and **Surface-to-Incidence** SH-wave transfer functions, explaining the underlying physical mechanism behind why the stochastic approach reproduces empirical observations: namely, a novel energy-based concept of multipath wave propagation in viscoelastic media with random heterogeneities.
+Finally, **Hallo et al. (2024)** extended the Stochastic Model to **Surface-to-Outcrop** and **Surface-to-Incidence** SH-wave transfer functions; and explained the underlying physical mechanism behind why the stochastic approach reproduces empirical observations: a novel energy-based concept of multipath wave propagation in viscoelastic media with random heterogeneities.
 
   Hallo, M., Bergamo, P., Fäh, D. (2022). Stochastic model to characterize 
 high-frequency ground motion at depth validated by KiK-net vertical array data,
@@ -69,7 +69,7 @@ The computational engine is engineered for maximum throughput by bypassing stand
 
 * **JIT Compilation:** Forward problem evaluation is Just-In-Time (JIT) compiled. This transforms Python code into optimized machine code tailored for the specific hardware (CPU, GPU, or TPU).
 * **Vectorized Monte Carlo & Wave Propagation (`vmap` + `lax.scan`):** Instead of iterative Python loops, nested vectorization (`vmap`) evaluates thousands of random model perturbations (Monte Carlo simulation) while `jax.lax.scan` computes recursive viscoelastic wave propagation across layers.
-* **Bucketed Padding to Prevent JIT Recompilation:** Designed for seamless integration into external Python loops. It automatically pads layer arrays in order to dynamically prevent repeated XLA recompilation across varying 1D profiles.
+* **Bucketed Padding to Prevent JIT Recompilation:** Designed for seamless integration into external Python loops. It automatically pads layer arrays to dynamically prevent repeated XLA recompilation across varying 1D profiles.
 * **Multi-Device Scaling:** Using JAX allows Monte Carlo simulations to be offloaded to GPU/TPU without code changes. On multi-core CPUs, it utilizes available threads via vectorized XLA operations rather than standard multiprocessing overhead.
 * **PEP8 & Linting:** The codebase is strictly linted using **Flake8**, ensuring high maintainability.
 
@@ -121,7 +121,7 @@ MATLAB Toolboxes: Codes do not require any additional Matlab Toolboxes.
 ### 5.2. MATLAB - Standalone Execution
 
 1. Open MATLAB
-2. Configure and run the main script: `example.m`
+2. Configure and run the main script: `matlab/example.m`
 3. Check resultant files `example_output_1.png`, `example_output_2.png`, and `example_output.dat`
 
 ### 5.3. Server Execution
@@ -139,7 +139,7 @@ The computation process is monitored, and the tool informs the user in real-time
     Backend:                gpu
     Frequencies:            1000
     Perturbations / Output: 1000 / 300
-    Available System RAM:   4.10 GB
+    Available System RAM:   59.68 GB
     Layers: 20:
     Device-to-host transfer:   3.71 MB
     Peak JAX memory footprint: 42.96 MB
@@ -167,7 +167,7 @@ Regarding the results, the figures below demonstrate a test case using a generic
 
 ## 7 COPYRIGHT
 
-* **Python Implementation:** Copyright (C) 2026 National Research Institute for Earth Science and Disaster Resilience (NIED)
+* **Python Implementation:** Copyright (C) 2026 National Research Institute for Earth Science and Disaster Resilience
 * **MATLAB Implementation:** Copyright (C) 2020-2023 Swiss Seismological Service, ETH Zurich
 
 This program is published under the GNU General Public License (GNU GPL).
