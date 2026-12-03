@@ -56,7 +56,7 @@ DENSITY_TYPE = "auto"
 #   "velocity"  -  Direct perturbation of shear-wave velocity
 VELOCITY_TYPE = "modulus"
 
-# Frequencies of output spectral curve (0.01 Hz - 10 kHz):
+# Frequencies of output spectral curve (0.001 Hz - 10 kHz):
 FREQ_START = 0.5    # Start frequency [Hz]
 FREQ_END = 50.0     # End frequency [Hz]
 FREQ_N = 1000       # Number of frequencies
