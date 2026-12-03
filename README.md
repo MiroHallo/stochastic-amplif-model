@@ -193,4 +193,4 @@ If you use this tools suite, please cite both the original methodology papers (p
 > Hallo, M., Bergamo, P., Fäh, D. (2024). Multipath transfer-function correction method to predict site-specific amplification at city scale. Seismological Research Letters, 95 (1), 172-185. [https://doi.org/10.1785/0220230213](https://doi.org/10.1785/0220230213)
 
 ### For the specific software version:
-> Hallo, M. (2026). Computational toolkit for stochastic model of site-specific amplification (v2.0) [Software]. Zenodo. [https://doi.org/10.5281/zenodo.19469179](https://doi.org/10.5281/zenodo.19469179)
+> Hallo, M. (2026). JAX-accelerated stochastic model for physics-based site amplification (v2.0) [Software]. Zenodo. [https://doi.org/10.5281/zenodo.19469179](https://doi.org/10.5281/zenodo.19469179)
