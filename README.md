@@ -13,10 +13,7 @@ A JAX-accelerated Python framework for characterizing seismic ground motion ampl
 
 ---
 
-This tool is a high-performance Python framework designed for the computation of a **Stochastic Model (SM)** to quantify seismic ground motion amplification. The implemented physics-based method is based on an energy-based concept of multipath wave propagation in viscoelastic media with random heterogeneities (Hallo et al., 2022, 2024). In particular, it accounts for uncertainties in subsurface properties by utilizing randomly perturbed 1D velocity models. Site amplification is evaluated in the spectral domain and characterized by:
-* **Spectral Ratio** (Amplification)
-* **Energy Spectral Density (ESD) Ratio** (expressed in dB)
-* **Envelope Delay (ED)** (expressed in seconds)
+This tool is a high-performance Python framework designed for the computation of a **Stochastic Model (SM)** to quantify seismic ground motion amplification. The implemented physics-based method is based on an energy-based concept of multipath wave propagation in viscoelastic media with random heterogeneities (Hallo et al., 2022, 2024). In particular, it accounts for uncertainties in subsurface properties by utilizing randomly perturbed 1D velocity models. Site amplification is evaluated in the spectral domain and characterized by **Spectral Ratio** (Amplification), **Energy Spectral Density (ESD) Ratio** (expressed in dB), and **Envelope Delay (ED)** (expressed in seconds).
 
 By leveraging JAX for massive parallelization, the framework can evaluate thousands of random perturbations of an input site model simultaneously on both CPU and GPU, scaling seamlessly from large-scale seismological crustal profiles to high-frequency laboratory samples (0.001 Hz - 10 kHz).
 
