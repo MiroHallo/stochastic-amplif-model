@@ -1,0 +1,23 @@
+# INPUT 1D LAYERED VELOCITY MODEL
+# Fixed format: 6 data lines
+# The order of the rows matters
+# Hashed and empty lines are ignored
+# Keyword 'auto' for automatic values of density, quality factor, damping ratio, or reference depth
+
+# (1) Top depth of layers [m]  (ascending positive values)
+0 4 8 10 24 52
+
+# (2) Shear wave velocity [m/s]
+131 183 183 386 1076 1469
+
+# (3) Mass density [kg/m3]
+1700 2000 2000 2200 2200 2200
+
+# (4) Shear-wave quality factor [-]
+13.1 18.3 18.3 38.6 107.6 146.9
+
+# (5) Damping ratio of layers [-]
+auto
+
+# (6) Reference depth [m] (borehole location or reference rock formation)
+110
