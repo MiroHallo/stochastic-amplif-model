@@ -94,13 +94,13 @@ The computational engine is engineered for maximum throughput by bypassing stand
 	
 *   **1.2 — Updated Release** | February 2023
     *   MATLAB implementation extended with Surface-to-Incidence wavefield option.
-    *   Used in publication by Hallo et al. (2024, [https://doi.org/10.1785/0220230213](https://doi.org/10.1785/0220230213))
+    *   Used in publication by Hallo et al. (2024)
 	
 *   **1.0 — Initial Release** | May 2022
     *   Core MATLAB implementation developed from 2020-04 to 2022-05
     *   It included Surface-to-Borehole and Surface-to-Outcrop transfer functions
     *   This version was featured as an electronic supplement for the paper published in Hallo et al. (2022)
-    *   Used in publication by Hallo et al. (2022, [https://doi.org/10.1785/0120220038](https://doi.org/10.1785/0120220038)) and Hallo et al. (2023, [https://doi.org/10.1016/j.soildyn.2023.108089](https://doi.org/10.1016/j.soildyn.2023.108089))
+    *   Used in publication by Hallo et al. (2022) and Hallo et al. (2023)
 
 ## 5 REQUIREMENTS
 
