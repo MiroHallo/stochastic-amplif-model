@@ -7,9 +7,9 @@ authors:
     orcid: "https://orcid.org/0000-0001-5865-7767"
 title: "JAX-accelerated stochastic model for physics-based site amplification"
 abstract: "A JAX-accelerated Python framework for characterizing seismic ground motion amplification between the ground surface and reference points (borehole or rock outcrop). It employs a physics-based method to predict site-specific amplification and duration across a broad frequency range, grounded in an energy-based concept of multipath wave propagation in viscoelastic media with random heterogeneities."
-version: "2.0"
+version: "2.0.1"
 doi: "10.5281/zenodo.19469179"
-date-released: "2026-12-03"
+date-released: "2026-12-04"
 license: GPL-3.0-or-later
 repository-code: "https://github.com/MiroHallo/stochastic-amplif-model"
 keywords:

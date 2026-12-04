@@ -89,7 +89,7 @@ The computational engine is engineered for maximum throughput by bypassing stand
 *   **2.0 — Python/JAX Engine** | December 2026
     *   Python/JAX Engine: Complete transition from MATLAB to a high-performance, vectorized Python 3.9+ backend powered by JAX (`vmap` + `lax.scan`) and XLA compilation for parallelization on CPU and GPU.
     *   Zero-Recompilation Architecture: Added bucketed layer padding to prevent repeated XLA recompilation when iterating over 1D velocity models with varying numbers of layers in external Python loops or inversions.
-    *   Dual-Mode Design: Restructured into PEP8-compliant modules supporting both standalone execution and direct library integration.
+    *   Dual-Mode Design: Supporting both standalone execution and direct library integration.
     *   Automated Validation & Publication-Ready Outputs: Built-in physical parameter validation and autofill, standardized ASCII statistical tables, and 600 DPI visualization outputs.
 	
 *   **1.2 — Updated Release** | February 2023
@@ -211,4 +211,4 @@ If you use this tools suite, please cite both the original methodology papers (p
 > Hallo, M., Bergamo, P., Fäh, D. (2024). Multipath transfer-function correction method to predict site-specific amplification at city scale. Seismological Research Letters, 95 (1), 172-185. [https://doi.org/10.1785/0220230213](https://doi.org/10.1785/0220230213)
 
 ### For the specific software version:
-> Hallo, M. (2026). JAX-accelerated stochastic model for physics-based site amplification (v2.0) [Software]. Zenodo. [https://doi.org/10.5281/zenodo.19469179](https://doi.org/10.5281/zenodo.19469179)
+> Hallo, M. (2026). JAX-accelerated stochastic model for physics-based site amplification (v2.0.1) [Software]. Zenodo. [https://doi.org/10.5281/zenodo.19469179](https://doi.org/10.5281/zenodo.19469179)
