@@ -65,7 +65,7 @@ method to predict site-specific amplification at city scale, Seismological Resea
 The computational engine is engineered for maximum throughput by bypassing standard Python execution loops in favor of **XLA (Accelerated Linear Algebra)**:
 
 * **JIT Compilation:** Forward problem evaluation is Just-In-Time (JIT) compiled. This transforms Python code into optimized machine code tailored for the specific hardware (CPU, GPU, or TPU).
-* **Vectorized Monte Carlo & Wave Propagation (`vmap` + `lax.scan`):** Instead of iterative Python loops, nested vectorization (`vmap`) evaluates thousands of random model perturbations (Monte Carlo simulation) while `jax.lax.scan` computes recursive viscoelastic wave propagation across layers.
+* **Vectorized Monte Carlo & Wave Propagation (`vmap` + `lax.scan`):** Instead of iterative Python loops, nested vectorization (`vmap`) evaluates thousands of random model perturbations (Monte Carlo simulation) while `lax.scan` computes recursive viscoelastic wave propagation across layers.
 * **Bucketed Padding to Prevent JIT Recompilation:** Designed for seamless integration into external Python loops. It automatically pads layer arrays to dynamically prevent repeated XLA recompilation across varying 1D profiles.
 * **Multi-Device Scaling:** Using JAX allows Monte Carlo simulations to be offloaded to GPU/TPU without code changes. On multi-core CPUs, it utilizes available threads via vectorized XLA operations rather than standard multiprocessing overhead.
 * **PEP8 & Linting:** The codebase is strictly linted using **Flake8**, ensuring high maintainability.
