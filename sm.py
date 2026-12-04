@@ -516,7 +516,10 @@ def main() -> None:
     # -------------------------------------------
     # Run stochastic model
     print("[*] Calculate stochastic model (JAX)")
-    key = jax.random.PRNGKey(0)  # Same seed for all to prevent re-compilation
+    try:
+        key = jax.random.key(0)  # Same seed for all (new JAX version)
+    except AttributeError:
+        key = jax.random.PRNGKey(0)  # Same seed for all (old JAX version)
     (
         esd_mean_j, esd_sigma_j, ed_mean_log_j, ed_sigma_log_j, h_out_j,
         ed_out_j, depth_out_j, vs_out_j, rho_out_j, fox_out_j, inc_out_j
