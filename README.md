@@ -84,7 +84,25 @@ The computational engine is engineered for maximum throughput by bypassing stand
 10. `matlab/respSH.m` - MATLAB function for computation of the SH-wave Transfer Function
 11. `matlab/example.m` - MATLAB example script demonstrating both functions
 
-## 4 REQUIREMENTS
+## 4 RELEASE HISTORY (MAJOR VERSIONS)
+
+*   **2.0 — Python/JAX Engine** | December 2026
+    *   Python/JAX Engine: Complete transition from MATLAB to a high-performance, vectorized Python 3.9+ backend powered by JAX (`vmap` + `lax.scan`) and XLA compilation for massive parallelization on CPU and GPU.
+    *   Zero-Recompilation Architecture: Added bucketed layer padding to prevent repeated XLA recompilation when iterating over 1D velocity models with varying numbers of layers in external Python loops or inversions.
+    *   Dual-Mode Design: Restructured into PEP8-compliant modules supporting both standalone execution and direct library integration.
+    *   Automated Validation & Publication-Ready Outputs: Built-in physical parameter validation and autofill, standardized ASCII statistical tables, and 600 DPI visualization outputs.
+	
+*   **1.2 — Updated Release** | February 2023
+    *   MATLAB implementation extended with Surface-to-Incidence wavefield option.
+    *   Used in publication by Hallo et al. (2024, [https://doi.org/10.1785/0220230213](https://doi.org/10.1785/0220230213))
+	
+*   **1.0 — Initial Release** | May 2022
+    *   Core MATLAB implementation developed from 2020-04 to 2022-05
+    *   It included Surface-to-Borehole and Surface-to-Outcrop transfer functions
+    *   This version was featured as an electronic supplement for the paper published in Hallo et al. (2022)
+    *   Used in publication by Hallo et al. (2022, [https://doi.org/10.1785/0120220038](https://doi.org/10.1785/0120220038)) and Hallo et al. (2023, [https://doi.org/10.1016/j.soildyn.2023.108089](https://doi.org/10.1016/j.soildyn.2023.108089))
+
+## 5 REQUIREMENTS
 
 Python: Version 3.9 or higher (tested on 3.14.4)
 
@@ -106,27 +124,27 @@ MATLAB: Tested on version R2018b, R2025b
 
 MATLAB Toolboxes: Codes do not require any additional Matlab Toolboxes.
 
-## 5 USAGE
+## 6 USAGE
 
-### 5.1. Python (JAX) - Standalone Execution
+### 6.1. Python (JAX) - Standalone Execution
 
 1. Prepare your `example_velocity_model.txt` input ASCII file
 2. Configure your simulation parameters in `sm_config.py`
 3. Execute Monte Carlo simulation: `python3 sm.py`
 4. Check the `results` directory for output figures and the ASCII text files
 
-### 5.2. MATLAB - Standalone Execution
+### 6.2. MATLAB - Standalone Execution
 
 1. Open MATLAB
 2. Configure and run the main script: `matlab/example.m`
 3. Check resultant files `example_output_1.png`, `example_output_2.png`, and `example_output.dat`
 
-### 5.3. Server Execution
+### 6.3. Server Execution
 If you run scripts on a server without a graphical user interface (e.g., Linux cluster, Docker container, or cloud instance):
 * **Python:** Set `export MPLBACKEND=Agg` (Linux)  or `$env:MPLBACKEND="Agg"` (Windows) before execution
 * **MATLAB:** Run with `matlab -nodisplay -nosplash -nodesktop -r "run('example.m'); exit;"`
 
-## 6 EXAMPLE OUTPUT
+## 7 EXAMPLE OUTPUT
 
 The computation process is monitored, and the tool informs the user in real-time about the progress:
 ```text
@@ -162,7 +180,7 @@ Regarding the results, the figures below demonstrate a test case using a generic
   <img alt="Stochastic Model (SM)" src="img/SM_light.png">
 </picture>
 
-## 7 COPYRIGHT
+## 8 COPYRIGHT
 
 * **Python Implementation:** Copyright (C) 2026 National Research Institute for Earth Science and Disaster Resilience
 * **MATLAB Implementation:** Copyright (C) 2020-2023 Swiss Seismological Service, ETH Zurich
@@ -182,7 +200,7 @@ You should have received a copy of the GNU General Public License along
 with this program. If not, see <http://www.gnu.org/licenses/>.
 
 <a name="cite"></a>
-## 8 CITE AS
+## 9 CITE AS
 
 If you use this tools suite, please cite both the original methodology papers (preferred) and the software version as follows:
 
