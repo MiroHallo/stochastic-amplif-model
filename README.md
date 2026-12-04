@@ -87,7 +87,7 @@ The computational engine is engineered for maximum throughput by bypassing stand
 ## 4 RELEASE HISTORY (MAJOR VERSIONS)
 
 *   **2.0 — Python/JAX Engine** | December 2026
-    *   Python/JAX Engine: Complete transition from MATLAB to a high-performance, vectorized Python 3.9+ backend powered by JAX (`vmap` + `lax.scan`) and XLA compilation for massive parallelization on CPU and GPU.
+    *   Python/JAX Engine: Complete transition from MATLAB to a high-performance, vectorized Python 3.9+ backend powered by JAX (`vmap` + `lax.scan`) and XLA compilation for parallelization on CPU and GPU.
     *   Zero-Recompilation Architecture: Added bucketed layer padding to prevent repeated XLA recompilation when iterating over 1D velocity models with varying numbers of layers in external Python loops or inversions.
     *   Dual-Mode Design: Restructured into PEP8-compliant modules supporting both standalone execution and direct library integration.
     *   Automated Validation & Publication-Ready Outputs: Built-in physical parameter validation and autofill, standardized ASCII statistical tables, and 600 DPI visualization outputs.
