@@ -1,4 +1,4 @@
-jax==0.12.1
-matplotlib==3.11.2
-numpy==2.5.5
-psutil==7.2.2
+jax>=0.4.30
+matplotlib>=3.9.4
+numpy>=2.0.2
+psutil>=7.2.2

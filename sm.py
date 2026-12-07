@@ -41,6 +41,7 @@
 
 import sys
 from datetime import datetime
+from functools import partial
 from pathlib import Path
 from typing import Any, Union
 
@@ -149,7 +150,7 @@ def resp_sh_jit(
 
 # -----------------------------------------------------------------------------
 # Stochastic model (one site, all model perturbations, JAX)
-@jax.jit(static_argnames="settings")
+@partial(jax.jit, static_argnames=('settings',))
 def stochastic_model_jit(
         key: Any, depth0: jnp.ndarray, vs0: jnp.ndarray,
         rho0: jnp.ndarray, fox0: jnp.ndarray, freqs: jnp.ndarray,

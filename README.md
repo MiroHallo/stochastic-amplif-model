@@ -104,9 +104,9 @@ The computational engine is engineered for maximum throughput by bypassing stand
 
 ## 5 REQUIREMENTS
 
-Python: Version 3.9 or higher (tested on 3.14.4)
+Python: Version 3.9 or higher (tested on 3.9.23 - 3.14.4)
 
-Python Libraries: jax, matplotlib, numpy, psutil
+Python Libraries: jax (tested on 0.4.30 - 0.12.1), matplotlib, numpy, psutil
 
 Install Python dependencies via pip  (CPU version):
 
@@ -164,8 +164,8 @@ The computation process is monitored, and the tool informs the user in real-time
 [*] Calculate stochastic model (JAX)
 [*] SUCCESS: Stochastic model finished (end of JAX)
 [*] Save SM to a text file
-[+] SUCCESS: Results saved to: results/20261203_103545_sm_stochastic_model_mean.txt
-[+] SUCCESS: Results saved to: results/20261203_103545_sm_stochastic_model_sigma.txt
+[+] SUCCESS: Results saved to results/20261203_103545_sm_stochastic_model_mean.txt
+[+] SUCCESS: Results saved to results/20261203_103545_sm_stochastic_model_sigma.txt
 [*] Plot results
 [+] SUCCESS: Saved to results/20261203_103545_sm_perturbed_models.png
 [+] SUCCESS: Saved to results/20261203_103545_sm_stochastic_model.png
@@ -211,4 +211,4 @@ If you use this tools suite, please cite both the original methodology papers (p
 > Hallo, M., Bergamo, P., Fäh, D. (2024). Multipath transfer-function correction method to predict site-specific amplification at city scale. Seismological Research Letters, 95 (1), 172-185. [https://doi.org/10.1785/0220230213](https://doi.org/10.1785/0220230213)
 
 ### For the specific software version:
-> Hallo, M. (2026). JAX-accelerated stochastic model for physics-based site amplification (v2.0.1) [Software]. Zenodo. [https://doi.org/10.5281/zenodo.19469179](https://doi.org/10.5281/zenodo.19469179)
+> Hallo, M. (2026). JAX-accelerated stochastic model for physics-based site amplification (v2.0.2) [Software]. Zenodo. [https://doi.org/10.5281/zenodo.19469179](https://doi.org/10.5281/zenodo.19469179)

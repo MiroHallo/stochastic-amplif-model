@@ -242,7 +242,7 @@ def save_stochastic_model_txt(freqs: np.ndarray, esd_mean: np.ndarray,
     # Save to text file (mean)
     with open(mean_path, "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(header_lines + data_lines) + "\n")
-    print(f"[+] SUCCESS: Results saved to: {mean_path}")
+    print(f"[+] SUCCESS: Results saved to {mean_path}")
 
     # Prepare headers (sigma)
     header_lines_s = [
@@ -270,4 +270,4 @@ def save_stochastic_model_txt(freqs: np.ndarray, esd_mean: np.ndarray,
     # Save to text file (sigma)
     with open(sigma_path, "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(header_lines_s + data_lines_s) + "\n")
-    print(f"[+] SUCCESS: Results saved to: {sigma_path}")
+    print(f"[+] SUCCESS: Results saved to {sigma_path}")
