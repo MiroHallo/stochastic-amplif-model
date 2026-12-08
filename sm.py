@@ -417,11 +417,11 @@ def check_memory_req(freq_n: int, pert_n: int, out_n: int, lay_n: int,
     if out_size_gb < 1:
         print(f"    Device-to-host transfer:   {out_size_mb:.2f} MB")
     else:
-        print(f"    Device-to-host transfer:   {out_size_gb:.4f} GB")
+        print(f"    Device-to-host transfer:   {out_size_gb:.2f} GB")
     if peak_gb < 1:
         print(f"    Peak JAX memory footprint: {peak_mb:.2f} MB")
     else:
-        print(f"    Peak JAX memory footprint: {peak_gb:.4f} GB")
+        print(f"    Peak JAX memory footprint: {peak_gb:.2f} GB")
 
     # Check RAM (estimated device-to-host transfer)
     if out_size_gb > available_ram_gb * 0.5:
